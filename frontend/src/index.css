@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --color-ink: #070a14;
+  --color-panel: #0e1324;
+  --color-line: #1f2742;
+  --color-mute: #8b93b0;
+  --color-fg: #f1f5f9;
+  --color-pos: #4c8dff;
+  --color-neg: #a66bff;
+}
+body { @apply bg-ink text-fg font-sans antialiased; }
+:focus-visible { outline: 2px solid var(--color-pos); outline-offset: 2px; }
+:root[data-theme='light'] { --color-ink: #f7f8fc; --color-panel: #fff; --color-line: #d9deec; --color-mute: #535b76; --color-fg: #101528; --color-pos: #1d5fd6; --color-neg: #7a35d6; color-scheme: light; }
+:root { color-scheme: dark; }

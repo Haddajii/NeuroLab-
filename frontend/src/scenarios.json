@@ -1,0 +1,139 @@
+{
+ "base": {
+  "data": "moons",
+  "layers": [
+   4,
+   4
+  ],
+  "activation": "tanh",
+  "optimizer": "adam",
+  "lr": 0.03,
+  "epochs": 300,
+  "batch": 16,
+  "noise": 0.08,
+  "samples": 200,
+  "seed": 0,
+  "scale": 1
+ },
+ "list": [
+  {
+   "name": "Vanishing gradients",
+   "runs": {
+    "Sigmoid, 4 layers": {
+     "data": "spiral",
+     "layers": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "activation": "sigmoid",
+     "optimizer": "sgd",
+     "lr": 0.1
+    }
+   },
+   "notes": [
+    "The layers nearest the input get far smaller gradients than the output layer, and the loss barely moves.",
+    "Backpropagation multiplies derivatives layer by layer, and the sigmoid derivative is at most 0.25.",
+    "The first gradient norm is much smaller than the last. Accuracy stays near chance.",
+    "Use ReLU or tanh, a suitable initialization and Adam."
+   ]
+  },
+  {
+   "name": "Exploding gradients",
+   "runs": {
+    "Normal initial weights": {
+     "layers": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "activation": "relu",
+     "optimizer": "sgd",
+     "lr": 1e-05,
+     "epochs": 100
+    },
+    "Initial weights 5x larger": {
+     "layers": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "activation": "relu",
+     "optimizer": "sgd",
+     "lr": 1e-05,
+     "epochs": 100,
+     "scale": 5
+    }
+   },
+   "notes": [
+    "Gradients are many times larger than in the normal run.",
+    "Large weights amplify signals going forward and gradients going backward.",
+    "Compare the gradient norms and starting loss of the two runs.",
+    "Scale initial weights to the layer width, lower the learning rate or clip gradients."
+   ]
+  },
+  {
+   "name": "Overfitting",
+   "runs": {
+    "Big network, little noisy data": {
+     "layers": [
+      8,
+      8,
+      8
+     ],
+     "samples": 40,
+     "noise": 0.35,
+     "epochs": 1500,
+     "batch": 8
+    }
+   },
+   "notes": [
+    "Training loss falls to near zero while validation loss climbs.",
+    "A large network memorizes the noise in a small training set.",
+    "The loss lines separate and the boundary bends around single points.",
+    "Gather more data, shrink the network or stop early."
+   ]
+  },
+  {
+   "name": "Underfitting",
+   "runs": {
+    "No hidden layer": {
+     "data": "circles",
+     "layers": []
+    }
+   },
+   "notes": [
+    "The model never fits the circles.",
+    "With no hidden layer the boundary can only be a straight line.",
+    "Both losses stay high and accuracy stays near chance.",
+    "Add hidden layers with a nonlinear activation."
+   ]
+  },
+  {
+   "name": "Learning rate",
+   "runs": {
+    "Too low: 0.001": {
+     "optimizer": "sgd",
+     "lr": 0.001
+    },
+    "Suitable: 0.3": {
+     "optimizer": "sgd",
+     "lr": 0.3
+    },
+    "Too high: 30": {
+     "optimizer": "sgd",
+     "lr": 30
+    }
+   },
+   "notes": [
+    "The same network learns slowly, well or not at all.",
+    "The learning rate sets the size of each update. Huge steps saturate the neurons.",
+    "Slow run: loss creeps down. Suitable run: it drops quickly. Too high: it is stuck high with near-zero gradients.",
+    "Pick a rate between the extremes and compare runs."
+   ]
+  }
+ ]
+}
